@@ -10,6 +10,7 @@
     <title>Francisco Vizcaino | Home</title>
     <link rel="stylesheet" href="https://unpkg.com/@sakun/system.css" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <div class="site-shell">
@@ -17,24 +18,36 @@
         <nav aria-label="Primary">
           <ul role="menu-bar">
             <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="index.html" aria-current="page">Home</a>
+              <a href="index.html" aria-current="page">
+                <span class="nav-icon icon-desktop" aria-hidden="true"></span>
+                <span>Home</span>
+              </a>
             </li>
             <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="history.html">Experience</a>
+              <a href="history.html">
+                <span class="nav-icon icon-briefcase" aria-hidden="true"></span>
+                <span>Experience</span>
+              </a>
             </li>
             <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="projects.html">Case Studies</a>
+              <a href="projects.html">
+                <span class="nav-icon icon-folder" aria-hidden="true"></span>
+                <span>Case Studies</span>
+              </a>
             </li>
             <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="contact.html">Contact</a>
+              <a href="contact.html">
+                <span class="nav-icon icon-floppy" aria-hidden="true"></span>
+                <span>Contact</span>
+              </a>
             </li>
           </ul>
         </nav>
       </header>
 
       <main>
-        <section aria-labelledby="hero-heading">
-          <article class="window window-card">
+        <section class="hero-layout" aria-labelledby="hero-heading">
+          <article class="window window-card hero-copy-window">
             <div class="title-bar">
               <button aria-label="Close" class="close"></button>
               <h1 class="title">Francisco Vizcaino</h1>
@@ -46,7 +59,6 @@
               <span>Open to Next Role</span>
             </div>
             <div class="window-pane">
-              <p class="eyebrow">Home / Overview</p>
               <h1 id="hero-heading">
                 Building disciplined software systems after years of founder-led
                 execution.
@@ -72,6 +84,37 @@
               </div>
             </div>
           </article>
+
+          <article class="window window-card media-window hero-media-window" aria-label="Featured media">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Media Viewer</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="window-pane">
+              <div
+                class="media-viewer"
+                data-dither-root
+                data-max-width="1200"
+                data-pixel-size="2"
+                data-dither-mode="atkinson"
+              >
+                <div class="media-stage is-empty" data-dither-stage>
+                  <canvas
+                    data-dither-canvas
+                    aria-label="Dithered hero artwork"
+                  ></canvas>
+                  <img
+                    data-dither-image
+                    alt="Portrait placeholder for future hero image"
+                    hidden
+                    decoding="async"
+                    fetchpriority="high"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
         </section>
 
         <section class="summary-grid" aria-label="Background summary">
@@ -83,7 +126,10 @@
             </div>
             <div class="separator"></div>
             <div class="window-pane">
-              <h2>What this transition is about</h2>
+              <h2 class="title-with-icon">
+                <span class="section-icon icon-briefcase" aria-hidden="true"></span>
+                <span>What this transition is about</span>
+              </h2>
               <p>
                 My startup years forced breadth: company strategy, product
                 direction, technical architecture, hiring, and customer-facing
@@ -110,6 +156,10 @@
               <span>Highlights</span>
             </div>
             <div class="window-pane">
+              <h2 class="title-with-icon">
+                <span class="section-icon icon-starburst" aria-hidden="true"></span>
+                <span>Selected Signals</span>
+              </h2>
               <dl class="meta-grid">
                 <div>
                   <dt class="meta-label">Award Placeholder</dt>
@@ -141,7 +191,10 @@
             </div>
             <div class="separator"></div>
             <div class="window-pane">
-              <h2>Roles and work I want more of</h2>
+              <h2 class="title-with-icon">
+                <span class="section-icon icon-folder" aria-hidden="true"></span>
+                <span>Roles and work I want more of</span>
+              </h2>
               <ul class="summary-list">
                 <li>Senior IC or technical leadership work with product depth.</li>
                 <li>Platform, internal tools, and systems that improve leverage.</li>
@@ -159,7 +212,10 @@
             </div>
             <div class="separator"></div>
             <div class="window-pane">
-              <h2>Quick facts for the homepage</h2>
+              <h2 class="title-with-icon">
+                <span class="section-icon icon-floppy" aria-hidden="true"></span>
+                <span>Quick facts for the homepage</span>
+              </h2>
               <dl class="meta-grid">
                 <div>
                   <dt class="meta-label">Location</dt>
@@ -195,7 +251,10 @@
               <span>Execution</span>
             </div>
             <div class="window-pane">
-              <h2 id="preview-heading">What the project section can showcase</h2>
+              <h2 id="preview-heading" class="title-with-icon">
+                <span class="section-icon icon-folder" aria-hidden="true"></span>
+                <span>What the project section can showcase</span>
+              </h2>
               <div class="triple">
                 <section>
                   <h3>0 to 1 Product Build</h3>
