@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Case studies, systems architecture notes, and pinned repository placeholders for Francisco Vizcaino's portfolio."
+    />
+    <title>Francisco Vizcaino | Case Studies</title>
+    <link rel="stylesheet" href="https://unpkg.com/@sakun/system.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <nav aria-label="Primary">
+          <ul role="menu-bar">
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="index.html">Home</a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="history.html">Experience</a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="projects.html" aria-current="page">Case Studies</a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="contact.html">Contact</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section aria-labelledby="projects-heading">
+          <article class="window window-card">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Case Studies</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar">
+              <span>Architecture</span>
+              <span>Delivery</span>
+              <span>GitHub</span>
+            </div>
+            <div class="window-pane">
+              <p class="eyebrow">Projects / Portfolio Boilerplate</p>
+              <h1 id="projects-heading">
+                A structured place to explain what was built, why it mattered,
+                and how the system worked.
+              </h1>
+              <p class="lead">
+                Each project card below uses a standard
+                <code>system.css</code> window pane, making it easy to swap in
+                real product screenshots, diagrams, architecture notes, and
+                pinned repositories later.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section aria-labelledby="featured-study-heading">
+          <article class="window window-card project-card">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Featured Study</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar">
+              <span>Founder-Led Build</span>
+              <span>B2B SaaS</span>
+              <span>Systems Overhaul</span>
+            </div>
+            <div class="window-pane">
+              <h2 id="featured-study-heading">
+                Platform rewrite for a fast-growing product with operational
+                complexity.
+              </h2>
+              <p>
+                Use the featured slot for the strongest example in the portfolio:
+                a company-defining launch, a hard migration, or the most complete
+                example of your thinking across product, engineering, and
+                execution.
+              </p>
+              <div class="split">
+                <section>
+                  <h3>What this case study should cover</h3>
+                  <ul class="project-list">
+                    <li>The business context and why the work mattered.</li>
+                    <li>Your role in product, engineering, and decision-making.</li>
+                    <li>The constraints: team size, timeline, and technical debt.</li>
+                    <li>Clear before-and-after outcomes with real metrics.</li>
+                  </ul>
+                </section>
+                <section>
+                  <h3>System architecture notes</h3>
+                  <ul class="project-list">
+                    <li>Frontend app, APIs, background jobs, and data boundaries.</li>
+                    <li>Deployment model, observability, and operational tooling.</li>
+                    <li>Build-versus-buy decisions and migration sequencing.</li>
+                    <li>How the architecture supported speed without becoming fragile.</li>
+                  </ul>
+                </section>
+              </div>
+              <div class="window-actions">
+                <a class="btn btn-default" href="https://github.com/your-handle"
+                  >Pinned Repo Placeholder</a
+                >
+                <a class="btn" href="contact.html">Discuss This Work</a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="project-grid" aria-label="Case study grid">
+          <article class="window window-card project-card">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Project 01</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar">
+              <span>Internal Tooling</span>
+              <span>Ops Automation</span>
+            </div>
+            <div class="window-pane">
+              <h2>Operator dashboard for complex workflows</h2>
+              <p>
+                Placeholder for a project where product operations needed speed,
+                visibility, and guardrails instead of spreadsheet-driven process.
+              </p>
+              <section>
+                <h3>Architecture</h3>
+                <ul class="project-list">
+                  <li>Web UI for internal operators and support workflows.</li>
+                  <li>API layer coordinating queue state and approval rules.</li>
+                  <li>Audit logging for traceability and incident review.</li>
+                </ul>
+              </section>
+              <section>
+                <h3>Pinned repo</h3>
+                <p><a href="https://github.com/your-handle">your-handle/ops-dashboard</a></p>
+              </section>
+            </div>
+          </article>
+
+          <article class="window window-card project-card">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Project 02</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar">
+              <span>Data Layer</span>
+              <span>Product Analytics</span>
+            </div>
+            <div class="window-pane">
+              <h2>Decision-support pipeline for product and growth</h2>
+              <p>
+                Placeholder for a case study where analytics became a strategic
+                product asset rather than a reporting afterthought.
+              </p>
+              <section>
+                <h3>Architecture</h3>
+                <ul class="project-list">
+                  <li>ETL jobs ingesting application and third-party signals.</li>
+                  <li>Modeled datasets supporting product and revenue reporting.</li>
+                  <li>Dashboards aligned to executive and operator decisions.</li>
+                </ul>
+              </section>
+              <section>
+                <h3>Pinned repo</h3>
+                <p><a href="https://github.com/your-handle">your-handle/growth-workbench</a></p>
+              </section>
+            </div>
+          </article>
+
+          <article class="window window-card project-card">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Project 03</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar">
+              <span>Customer Experience</span>
+              <span>Self-Serve Systems</span>
+            </div>
+            <div class="window-pane">
+              <h2>Self-serve product flow with stronger operational controls</h2>
+              <p>
+                Placeholder for a project where the goal was to reduce manual
+                handling while keeping the user experience clear and trustworthy.
+              </p>
+              <section>
+                <h3>Architecture</h3>
+                <ul class="project-list">
+                  <li>Frontend journey designed around fast time-to-value.</li>
+                  <li>Validation and rules engine to prevent bad states.</li>
+                  <li>Fallback support paths for edge cases and compliance needs.</li>
+                </ul>
+              </section>
+              <section>
+                <h3>Pinned repo</h3>
+                <p><a href="https://github.com/your-handle">your-handle/customer-flow</a></p>
+              </section>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer-note">
+        <p>Use this page for your strongest proofs of judgment, architecture, and execution.</p>
+      </footer>
+    </div>
+  </body>
+</html>
