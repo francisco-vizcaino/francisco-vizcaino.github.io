@@ -8,40 +8,74 @@
       content="Case studies, systems architecture notes, and pinned repository placeholders for Francisco Vizcaino's portfolio."
     />
     <title>Francisco Vizcaino | Case Studies</title>
-    <link rel="stylesheet" href="https://unpkg.com/@sakun/system.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@sakun/system.css@0.1.11/dist/system.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="site-shell">
       <header class="site-header">
-        <nav aria-label="Primary">
-          <ul role="menu-bar">
-            <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="index.html">
-                <span class="nav-icon icon-desktop" aria-hidden="true"></span>
-                <span>Home</span>
-              </a>
-            </li>
-            <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="history.html">
-                <span class="nav-icon icon-briefcase" aria-hidden="true"></span>
-                <span>Experience</span>
-              </a>
-            </li>
-            <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="projects.html" aria-current="page">
-                <span class="nav-icon icon-folder" aria-hidden="true"></span>
-                <span>Case Studies</span>
-              </a>
-            </li>
-            <li role="menu-item" tabindex="0" aria-haspopup="false">
-              <a href="contact.html">
-                <span class="nav-icon icon-floppy" aria-hidden="true"></span>
-                <span>Contact</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
+        <div class="site-header-row">
+          <nav aria-label="Primary">
+            <ul role="menu-bar">
+              <li role="menu-item" tabindex="0" aria-haspopup="false">
+                <a href="index.html">
+                  <span class="nav-icon icon-desktop" aria-hidden="true"></span>
+                  <span>Home</span>
+                </a>
+              </li>
+              <li role="menu-item" tabindex="0" aria-haspopup="false">
+                <a href="history.html">
+                  <span class="nav-icon icon-briefcase" aria-hidden="true"></span>
+                  <span>Experience</span>
+                </a>
+              </li>
+              <li role="menu-item" tabindex="0" aria-haspopup="false">
+                <a href="projects.html" aria-current="page">
+                  <span class="nav-icon icon-folder" aria-hidden="true"></span>
+                  <span>Case Studies</span>
+                </a>
+              </li>
+              <li role="menu-item" tabindex="0" aria-haspopup="false">
+                <a href="contact.html">
+                  <span class="nav-icon icon-floppy" aria-hidden="true"></span>
+                  <span>Contact</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="social-dock" aria-label="Social links">
+            <a
+              class="social-link"
+              href="https://github.com/your-handle"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class="social-icon github">
+                <i class="bi bi-github" aria-hidden="true"></i>
+              </span>
+              <span class="social-label">GitHub</span>
+            </a>
+            <a
+              class="social-link"
+              href="https://linkedin.com/in/your-handle"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class="social-icon linkedin">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+              </span>
+              <span class="social-label">LinkedIn</span>
+            </a>
+          </div>
+        </div>
       </header>
 
       <main>

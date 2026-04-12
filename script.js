@@ -37,8 +37,7 @@ function bindDitherViewer(viewer) {
 
     if (!source) {
       clearCanvas(outputCanvas);
-      stage.classList.remove("is-ready");
-      stage.classList.add("is-empty");
+      stage.dataset.state = "empty";
       return;
     }
 
@@ -52,12 +51,10 @@ function bindDitherViewer(viewer) {
         pixelSize: Number(viewer.dataset.pixelSize || 2),
         maxWidth: Number(viewer.dataset.maxWidth || 1200)
       });
-      stage.classList.remove("is-empty");
-      stage.classList.add("is-ready");
+      stage.dataset.state = "ready";
     } catch {
       clearCanvas(outputCanvas);
-      stage.classList.remove("is-ready");
-      stage.classList.add("is-empty");
+      stage.dataset.state = "empty";
     }
   };
 
