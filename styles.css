@@ -85,14 +85,15 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 0.75rem 0 1rem;
+  padding: 0.65rem 0 0.95rem;
 }
 
-.site-header-row {
+.site-nav {
   display: grid;
-  gap: 0.85rem;
-  align-items: start;
-  padding: 0.45rem 0.55rem;
+  gap: 0.7rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0.38rem 0.48rem;
   background: rgba(255, 252, 248, 0.78);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(20, 20, 20, 0.12);
@@ -101,22 +102,18 @@ a {
     0 12px 30px rgba(102, 122, 161, 0.14);
 }
 
-.site-header nav {
-  min-width: 0;
-}
-
 .site-header [role="menu-bar"] {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   margin: 0;
-  padding: 0.1rem;
-  background: rgba(255, 252, 248, 0.94);
-  box-shadow:
-    0 0 0 1px rgba(170, 196, 234, 0.36),
-    3px 3px 0 rgba(235, 190, 214, 0.2);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .site-header [role="menu-bar"]::-webkit-scrollbar {
@@ -140,7 +137,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0;
-  padding: 0.55rem 0.9rem;
+  padding: 0.48rem 0.8rem;
   border: 1px solid transparent;
   white-space: nowrap;
   transition:
@@ -169,27 +166,26 @@ a {
 
 .social-dock {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  justify-content: flex-start;
-  align-items: flex-start;
-  padding: 0.05rem 0;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0;
 }
 
 .social-link {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  min-width: 4.9rem;
+  justify-content: center;
+  min-width: auto;
   text-decoration: none;
 }
 
 .social-icon {
   display: grid;
   place-items: center;
-  width: 2.65rem;
-  height: 2.65rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--ink);
   background: rgba(255, 252, 248, 0.96);
   box-shadow:
@@ -210,10 +206,12 @@ a {
   background: linear-gradient(180deg, var(--accent-pink) 0%, rgba(255, 252, 248, 0.94) 100%);
 }
 
+.social-icon.email {
+  background: linear-gradient(180deg, #f8e38f 0%, rgba(255, 252, 248, 0.94) 100%);
+}
+
 .social-label {
-  font-size: 0.7rem;
-  line-height: 1.1;
-  text-align: center;
+  display: none;
 }
 
 .social-link:hover .social-icon,
@@ -421,6 +419,17 @@ main,
   margin-top: 0.75rem;
 }
 
+.case-study-grid > section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.case-study-grid > section .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .project-card .details-bar,
 .metric-window .details-bar {
   flex-wrap: wrap;
@@ -448,12 +457,27 @@ main,
 .hero-layout {
   display: grid;
   gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.hero-layout > .window {
+  margin: 0;
 }
 
 .hero-copy-window,
-.hero-media-window {
+.hero-media-window,
+.work-preview-window {
   height: auto;
   align-self: start;
+}
+
+.hero-media-window {
+  margin-top: 0 !important;
+}
+
+.hero-media-window .title[aria-hidden="true"],
+.work-preview-window .title[aria-hidden="true"] {
+  visibility: hidden;
 }
 
 .hero-copy-window .window-pane {
@@ -546,21 +570,22 @@ main,
   opacity: 0;
 }
 
+.window.work-preview-window {
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden;
+}
+
+.work-preview-window .window-pane {
+  overflow: visible;
+}
+
 .footer-note {
   text-align: center;
   margin-top: 2rem;
 }
 
 @media (min-width: 960px) {
-  .site-header-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
-
-  .social-dock {
-    justify-content: flex-end;
-  }
-
   .hero-layout {
     grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.78fr);
     align-items: start;
@@ -582,19 +607,19 @@ main,
     padding-top: 0.55rem;
   }
 
-  .site-header-row {
-    gap: 0.55rem;
-    padding: 0.4rem;
+  .site-nav {
+    gap: 0.5rem;
+    padding: 0.35rem 0.4rem;
   }
 
   .site-header [role="menu-item"] > a {
-    padding: 0.5rem 0.7rem;
+    padding: 0.45rem 0.62rem;
     font-size: 0.92rem;
   }
 
   .social-dock {
-    justify-content: flex-end;
-    gap: 0.55rem;
+    justify-content: flex-start;
+    gap: 0.4rem;
   }
 
   .social-link {
@@ -602,17 +627,18 @@ main,
   }
 
   .social-icon {
-    width: 2.25rem;
-    height: 2.25rem;
-    font-size: 0.92rem;
-  }
-
-  .social-label {
-    display: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    font-size: 0.9rem;
   }
 }
 
 @media (min-width: 720px) {
+  .site-nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
   .split,
   .summary-grid,
   .contact-grid {
@@ -622,5 +648,10 @@ main,
   .triple,
   .project-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .case-study-grid > section + section {
+    border-left: 1px solid rgba(20, 20, 20, 0.18);
+    padding-left: clamp(1rem, 1.6vw, 1.3rem);
   }
 }

@@ -21,42 +21,34 @@
   <body>
     <div class="site-shell">
       <header class="site-header">
-        <div class="site-header-row">
-          <nav aria-label="Primary">
-            <ul role="menu-bar">
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="index.html">
-                  <span class="nav-icon icon-desktop" aria-hidden="true"></span>
-                  <span>Home</span>
-                </a>
-              </li>
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="history.html">
-                  <span class="nav-icon icon-briefcase" aria-hidden="true"></span>
-                  <span>Experience</span>
-                </a>
-              </li>
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="projects.html" aria-current="page">
-                  <span class="nav-icon icon-folder" aria-hidden="true"></span>
-                  <span>Case Studies</span>
-                </a>
-              </li>
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="contact.html">
-                  <span class="nav-icon icon-floppy" aria-hidden="true"></span>
-                  <span>Contact</span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-
+        <nav class="site-nav" aria-label="Primary">
+          <ul role="menu-bar">
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="index.html">
+                <span class="nav-icon icon-desktop" aria-hidden="true"></span>
+                <span>Home</span>
+              </a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="projects.html" aria-current="page">
+                <span class="nav-icon icon-folder" aria-hidden="true"></span>
+                <span>Work</span>
+              </a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="contact.html">
+                <span class="nav-icon icon-floppy" aria-hidden="true"></span>
+                <span>Contact</span>
+              </a>
+            </li>
+          </ul>
           <div class="social-dock" aria-label="Social links">
             <a
               class="social-link"
               href="https://github.com/your-handle"
               target="_blank"
               rel="noreferrer"
+              aria-label="GitHub"
             >
               <span class="social-icon github">
                 <i class="bi bi-github" aria-hidden="true"></i>
@@ -68,14 +60,25 @@
               href="https://linkedin.com/in/your-handle"
               target="_blank"
               rel="noreferrer"
+              aria-label="LinkedIn"
             >
               <span class="social-icon linkedin">
                 <i class="bi bi-linkedin" aria-hidden="true"></i>
               </span>
               <span class="social-label">LinkedIn</span>
             </a>
+            <a
+              class="social-link"
+              href="mailto:francisco@your-domain.com"
+              aria-label="Email"
+            >
+              <span class="social-icon email">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              </span>
+              <span class="social-label">Email</span>
+            </a>
           </div>
-        </div>
+        </nav>
       </header>
 
       <main>

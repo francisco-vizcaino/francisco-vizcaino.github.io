@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Francisco Vizcaino is a former startup co-founder exploring his next technical role in product, platform, and engineering leadership."
+      content="Francisco Vizcaino builds disciplined software systems in regulated environments where correctness matters."
     />
     <title>Francisco Vizcaino | Home</title>
     <link
@@ -22,42 +22,34 @@
   <body>
     <div class="site-shell">
       <header class="site-header">
-        <div class="site-header-row">
-          <nav aria-label="Primary">
-            <ul role="menu-bar">
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="index.html" aria-current="page">
-                  <span class="nav-icon icon-desktop" aria-hidden="true"></span>
-                  <span>Home</span>
-                </a>
-              </li>
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="history.html">
-                  <span class="nav-icon icon-briefcase" aria-hidden="true"></span>
-                  <span>Experience</span>
-                </a>
-              </li>
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="projects.html">
-                  <span class="nav-icon icon-folder" aria-hidden="true"></span>
-                  <span>Case Studies</span>
-                </a>
-              </li>
-              <li role="menu-item" tabindex="0" aria-haspopup="false">
-                <a href="contact.html">
-                  <span class="nav-icon icon-floppy" aria-hidden="true"></span>
-                  <span>Contact</span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-
+        <nav class="site-nav" aria-label="Primary">
+          <ul role="menu-bar">
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="index.html" aria-current="page">
+                <span class="nav-icon icon-desktop" aria-hidden="true"></span>
+                <span>Home</span>
+              </a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="projects.html">
+                <span class="nav-icon icon-folder" aria-hidden="true"></span>
+                <span>Work</span>
+              </a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="contact.html">
+                <span class="nav-icon icon-floppy" aria-hidden="true"></span>
+                <span>Contact</span>
+              </a>
+            </li>
+          </ul>
           <div class="social-dock" aria-label="Social links">
             <a
               class="social-link"
               href="https://github.com/your-handle"
               target="_blank"
               rel="noreferrer"
+              aria-label="GitHub"
             >
               <span class="social-icon github">
                 <i class="bi bi-github" aria-hidden="true"></i>
@@ -69,14 +61,25 @@
               href="https://linkedin.com/in/your-handle"
               target="_blank"
               rel="noreferrer"
+              aria-label="LinkedIn"
             >
               <span class="social-icon linkedin">
                 <i class="bi bi-linkedin" aria-hidden="true"></i>
               </span>
               <span class="social-label">LinkedIn</span>
             </a>
+            <a
+              class="social-link"
+              href="mailto:francisco@your-domain.com"
+              aria-label="Email"
+            >
+              <span class="social-icon email">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              </span>
+              <span class="social-label">Email</span>
+            </a>
           </div>
-        </div>
+        </nav>
       </header>
 
       <main>
@@ -84,13 +87,8 @@
           <article class="window window-card hero-copy-window">
             <div class="title-bar">
               <button aria-label="Close" class="close"></button>
-              <h1 class="title">Francisco Vizcaino</h1>
+              <h1 class="title">Francisco Vizcaino-Martinez</h1>
               <button aria-label="Resize" class="resize"></button>
-            </div>
-            <div class="details-bar">
-              <span>Former Co-Founder</span>
-              <span>Technical Operator</span>
-              <span>Open to Next Role</span>
             </div>
             <div class="window-pane">
               <h1 id="hero-heading">Hello, I&rsquo;m Francisco.</h1>
@@ -119,18 +117,17 @@
               </p>
               <div class="window-actions">
                 <a class="btn btn-default" href="projects.html"
-                  >Browse Case Studies</a
+                  >View Case Studies</a
                 >
-                <a class="btn" href="history.html">View Experience</a>
-                <a class="btn" href="contact.html">Open Contact</a>
+                <a class="btn" href="contact.html">Get in Touch</a>
               </div>
             </div>
           </article>
 
-          <article class="window window-card media-window hero-media-window" aria-label="Featured media">
+          <article class="window window-card media-window hero-media-window" aria-label="Media Viewer">
             <div class="title-bar">
               <button aria-label="Close" class="close"></button>
-              <h1 class="title">Media Viewer</h1>
+              <h1 class="title" aria-hidden="true">&nbsp;</h1>
               <button aria-label="Resize" class="resize"></button>
             </div>
             <div class="window-pane">
@@ -148,7 +145,7 @@
                   ></canvas> -->
                   <img
                     data-dither-image
-                    alt="Portrait placeholder for future hero image"
+                    alt="Featured portrait of Francisco Vizcaino"
                     hidden
                     decoding="async"
                     fetchpriority="high"
@@ -161,33 +158,24 @@
         </section>
 
         <section aria-labelledby="preview-heading">
-          <article class="window window-card">
+          <article class="window window-card work-preview-window">
             <div class="title-bar">
               <button aria-label="Close" class="close"></button>
-              <h1 class="title">Case Study Preview</h1>
+              <h1 class="title">A Few Problems I&rsquo;ve Worked On</h1>
               <button aria-label="Resize" class="resize"></button>
             </div>
-            <div class="details-bar">
-              <span>Products</span>
-              <span>Systems</span>
-              <span>Execution</span>
-            </div>
             <div class="window-pane">
-              <h2 id="preview-heading" class="title-with-icon">
-                <span class="section-icon icon-folder" aria-hidden="true"></span>
+              <!-- <h2 id="preview-heading" class="title-with-icon">
                 <span>A Few Problems I&rsquo;ve Worked On</span>
-              </h2>
-              <p>
-                A selection of work that reflects how I approach systems,
-                constraints, and execution.
-              </p>
-              <div class="triple">
+              </h2> -->
+              <div class="triple case-study-grid">
                 <section>
                   <h3>0 &rarr; 1 Product Build</h3>
                   <p>
                     Taking an idea from zero to production and learning from
                     real users under real constraints.
                   </p>
+                  <a class="btn" href="projects.html">Read Case Study</a>
                 </section>
                 <section>
                   <h3>Architecture Reset</h3>
@@ -195,6 +183,7 @@
                     Turning fragile systems into services and workflows that can
                     actually scale.
                   </p>
+                  <a class="btn" href="projects.html">Read Case Study</a>
                 </section>
                 <section>
                   <h3>Leadership Under Constraint</h3>
@@ -202,12 +191,8 @@
                     Hiring, planning, and delivering while balancing roadmap
                     pressure and real-world limitations.
                   </p>
+                  <a class="btn" href="projects.html">Read Case Study</a>
                 </section>
-              </div>
-              <div class="window-actions">
-                <a class="btn btn-default" href="projects.html"
-                  >View Case Studies</a
-                >
               </div>
             </div>
           </article>
