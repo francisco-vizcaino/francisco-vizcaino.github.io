@@ -430,6 +430,94 @@ main,
   margin-top: auto;
 }
 
+.case-study-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 4.75rem);
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.case-study-sidebar {
+  flex: 0 0 15.5rem;
+  width: 15.5rem;
+  align-self: flex-start;
+}
+
+.case-study-sidebar-sticky {
+  position: sticky;
+  top: 5.4rem;
+}
+
+.case-study-sidebar .window,
+.case-study-content .window {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0;
+}
+
+.case-study-sidebar .window-pane,
+.case-study-content .window-pane {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.case-study-sidebar .window-pane {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.case-study-contents-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.case-study-contents-list li + li {
+  margin-top: 0.45rem;
+}
+
+.case-study-contents-list a {
+  text-decoration: none;
+}
+
+.case-study-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.case-study-content .window + .window {
+  margin-top: 1.75rem;
+}
+
+.case-study-section-window {
+  scroll-margin-top: 6.75rem;
+}
+
+.case-study-section-window .window-pane {
+  padding: 1.15rem 1.35rem 1.3rem;
+}
+
+.case-study-section-window p {
+  max-width: 40rem;
+  line-height: 1.55;
+}
+
+.case-study-title {
+  margin-bottom: 0.85rem;
+}
+
+.case-study-inline-meta {
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.case-study-inline-meta span {
+  white-space: nowrap;
+}
+
 .project-card .details-bar,
 .metric-window .details-bar {
   flex-wrap: wrap;
@@ -630,6 +718,21 @@ main,
     width: 2.1rem;
     height: 2.1rem;
     font-size: 0.9rem;
+  }
+
+  .case-study-layout {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .case-study-sidebar,
+  .case-study-content {
+    width: 100%;
+    max-width: none;
+  }
+
+  .case-study-sidebar-sticky {
+    position: static;
   }
 }
 

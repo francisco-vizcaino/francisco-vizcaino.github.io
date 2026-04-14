@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case Study Layout B</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@sakun/system.css@0.1.11/dist/system.css"
+    />
+    <style>
+      :root {
+        --page-max-width: 1100px;
+        --page-padding: clamp(1rem, 3vw, 2rem);
+        --panel-width: 252px;
+        --layout-gap: 76px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Chicago, Geneva, sans-serif;
+        color: #111;
+        background:
+          radial-gradient(circle at top left, rgba(216, 229, 251, 0.8), transparent 35%),
+          linear-gradient(180deg, #dce7fb 0%, #f3eef9 55%, #f9f4ee 100%);
+      }
+
+      main {
+        padding: 2rem var(--page-padding) 3rem;
+      }
+
+      .container {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--layout-gap);
+        max-width: var(--page-max-width);
+        margin: 0 auto;
+      }
+
+      .window-body,
+      .window-pane {
+        padding: 1.15rem 1.3rem 1.3rem;
+      }
+
+      .sidebar {
+        flex: 0 0 var(--panel-width);
+        width: var(--panel-width);
+        align-self: flex-start;
+      }
+
+      .sidebar .window,
+      .content .window {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .sidebar .window-body,
+      .sidebar .window-pane,
+      .content .window-body,
+      .content .window-pane {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .sidebar .window {
+        margin: 0 !important;
+      }
+
+      .toc-sticky {
+        position: sticky;
+        top: 24px;
+        align-self: flex-start;
+      }
+
+      .toc-list {
+        margin: 0;
+        padding-left: 1.1rem;
+      }
+
+      .sidebar .window-body,
+      .sidebar .window-pane {
+        padding: 1.25rem 1.35rem 1.3rem;
+      }
+
+      .toc-list li + li {
+        margin-top: 0.45rem;
+      }
+
+      .toc-list a {
+        text-decoration: none;
+      }
+
+      .content {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 720px;
+        min-width: 0;
+        align-self: flex-start;
+      }
+
+      .content .window {
+        margin-top: 0;
+        margin-bottom: 36px;
+      }
+
+      .content .window:last-child {
+        margin-bottom: 0;
+      }
+
+      .details-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        padding: 0.45rem 0.8rem;
+        border-bottom: 1px solid #000;
+      }
+
+      .details-bar span {
+        white-space: nowrap;
+      }
+
+      .window-body > :first-child {
+        margin-top: 0;
+      }
+
+      .window-body > :last-child {
+        margin-bottom: 0;
+      }
+
+      p,
+      li {
+        line-height: 1.55;
+      }
+
+      .visual-placeholder {
+        display: grid;
+        gap: 0.85rem;
+        padding: 1rem;
+        border: 1px solid #000;
+        background: #fffdf8;
+      }
+
+      .visual-placeholder strong {
+        display: block;
+      }
+
+      .visual-columns {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 0.8rem;
+      }
+
+      .visual-panel {
+        min-height: 6rem;
+        padding: 0.75rem;
+        border: 1px solid #000;
+        background: #f6f7ff;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      li + li {
+        margin-top: 0.45rem;
+      }
+
+      @media (max-width: 859px) {
+        .container {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        .sidebar,
+        .content {
+          width: 100%;
+          max-width: none;
+        }
+
+        .toc-sticky {
+          position: static;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .visual-columns {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <aside class="sidebar">
+          <div class="toc-sticky">
+            <nav class="window" aria-label="Case study contents">
+              <div class="title-bar">
+                <button aria-label="Close" class="close"></button>
+                <h1 class="title">Contents</h1>
+                <button aria-label="Resize" class="resize"></button>
+              </div>
+              <div class="separator"></div>
+              <div class="window-body window-pane">
+                <ol class="toc-list">
+                  <li><a href="#overview">Overview</a></li>
+                  <li><a href="#problem">Problem</a></li>
+                  <li><a href="#approach">Approach</a></li>
+                  <li><a href="#system">System</a></li>
+                  <li><a href="#outcome">Outcome</a></li>
+                </ol>
+              </div>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="content">
+          <article class="window" id="overview">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h2 class="title">Overview</h2>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar">
+              <span>Gaming</span>
+              <span>2022&ndash;2023</span>
+              <span>Regulated</span>
+            </div>
+            <div class="separator"></div>
+            <div class="window-body window-pane">
+              <p>
+                This project was the first production version of a player
+                account and wallet platform for a regulated gaming product. The
+                work covered onboarding, stored balances, verification, and the
+                operator tools needed to support a live launch.
+              </p>
+              <p>
+                It was early-stage product work, but the environment was not
+                forgiving. Every release had to be understandable by compliance,
+                support, and engineering, not just the team building features.
+              </p>
+            </div>
+          </article>
+
+          <article class="window" id="problem">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h2 class="title">Problem</h2>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="separator"></div>
+            <div class="window-body window-pane">
+              <p>
+                The product needed to move quickly, but the core flows involved
+                identity, money movement, and review decisions. Those are not
+                the kinds of systems where vague internal state or missing
+                operational context can be cleaned up later.
+              </p>
+              <p>
+                We also had incomplete requirements. Jurisdiction rules, fraud
+                controls, and operator processes were still being clarified while
+                the product was taking shape. The system needed enough structure
+                to survive change without locking us into premature abstractions.
+              </p>
+              <p>
+                The hardest part was not individual endpoints. It was making the
+                system coherent for the people who would have to run it once it
+                was live.
+              </p>
+            </div>
+          </article>
+
+          <article class="window" id="approach">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h2 class="title">Approach</h2>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="separator"></div>
+            <div class="window-body window-pane">
+              <p>
+                We centered the platform on a ledger and event history, then
+                built services around those primitives for accounts,
+                verification, promotions, and operator actions. That kept the
+                core state model narrow and made it easier to reason about what
+                had happened to a player over time.
+              </p>
+              <p>
+                Internal tools were treated as part of the product, not an
+                afterthought. Support and compliance got direct access to review
+                queues, state transitions, and traceable actions, which reduced
+                the number of questions that had to route through engineering.
+              </p>
+              <p>
+                Delivery happened in narrow slices. We shipped the essential
+                flows first and only widened scope once the critical path was
+                stable in production-like environments.
+              </p>
+            </div>
+          </article>
+
+          <article class="window" id="system">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h2 class="title">System</h2>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="separator"></div>
+            <div class="window-body window-pane">
+              <div class="visual-placeholder" role="img" aria-label="Architecture Diagram">
+                <strong>Architecture Diagram</strong>
+                <div class="visual-columns">
+                  <div class="visual-panel">
+                    <strong>Inputs</strong>
+                    Player onboarding, wallet actions, operator review, third-party verification
+                  </div>
+                  <div class="visual-panel">
+                    <strong>Core</strong>
+                    Ledger, event store, service APIs, admin tooling
+                  </div>
+                </div>
+                <p>
+                  The system separated permanent financial history from
+                  transient workflow state. Reporting, support tools, and
+                  compliance review all pulled from the same underlying records.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="window" id="outcome">
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h2 class="title">Outcome</h2>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="separator"></div>
+            <div class="window-body window-pane">
+              <ul>
+                <li>Delivered a first production release with a system model that could support future scope.</li>
+                <li>Improved operational visibility by giving non-engineering teams access to traceable state changes.</li>
+                <li>Reduced manual reconciliation by using a ledger-backed wallet model.</li>
+                <li>Set up a service structure that made later feature work easier to isolate and test.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

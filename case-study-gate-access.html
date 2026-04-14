@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gate Access and Arrival Verification case study for Francisco Vizcaino."
+    />
+    <title>Francisco Vizcaino | Gate Access and Arrival Verification</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@sakun/system.css@0.1.11/dist/system.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+          <ul role="menu-bar">
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="index.html">
+                <span class="nav-icon icon-desktop" aria-hidden="true"></span>
+                <span>Home</span>
+              </a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="projects.html" aria-current="page">
+                <span class="nav-icon icon-folder" aria-hidden="true"></span>
+                <span>Work</span>
+              </a>
+            </li>
+            <li role="menu-item" tabindex="0" aria-haspopup="false">
+              <a href="contact.html">
+                <span class="nav-icon icon-floppy" aria-hidden="true"></span>
+                <span>Contact</span>
+              </a>
+            </li>
+          </ul>
+          <div class="social-dock" aria-label="Social links">
+            <a
+              class="social-link"
+              href="https://github.com/your-handle"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <span class="social-icon github">
+                <i class="bi bi-github" aria-hidden="true"></i>
+              </span>
+              <span class="social-label">GitHub</span>
+            </a>
+            <a
+              class="social-link"
+              href="https://linkedin.com/in/your-handle"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <span class="social-icon linkedin">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+              </span>
+              <span class="social-label">LinkedIn</span>
+            </a>
+            <a
+              class="social-link"
+              href="mailto:francisco@your-domain.com"
+              aria-label="Email"
+            >
+              <span class="social-icon email">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              </span>
+              <span class="social-label">Email</span>
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="case-study-layout" aria-labelledby="case-study-title">
+          <aside class="case-study-sidebar">
+            <div class="case-study-sidebar-sticky">
+              <nav class="window" aria-label="Case study contents">
+                <div class="title-bar">
+                  <button aria-label="Close" class="close"></button>
+                  <h1 class="title">Contents</h1>
+                  <button aria-label="Resize" class="resize"></button>
+                </div>
+                <div class="separator"></div>
+                <div class="window-pane">
+                  <ol class="case-study-contents-list">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#problem">Problem</a></li>
+                    <li><a href="#approach">Approach</a></li>
+                    <li><a href="#system">System</a></li>
+                    <li><a href="#outcome">Outcome</a></li>
+                  </ol>
+                </div>
+              </nav>
+            </div>
+          </aside>
+
+          <div class="case-study-content">
+            <article class="window case-study-section-window" id="overview">
+              <div class="title-bar">
+                <button aria-label="Close" class="close"></button>
+                <h1 class="title">Overview</h1>
+                <button aria-label="Resize" class="resize"></button>
+              </div>
+              <div class="window-pane">
+                <h1 id="case-study-title" class="case-study-title">
+                  Gate Access and Arrival Verification
+                </h1>
+                <div class="details-bar case-study-inline-meta">
+                  <span>CSX</span>
+                  <span>Arrival Verification</span>
+                  <span>Browser Automation</span>
+                </div>
+                <p>
+                  A truck at the gate is not proof that it belongs there. It is
+                  just a claim. Before this system, that claim was being
+                  evaluated the old-fashioned way: a driver gave a name, a guard
+                  checked whatever record they had, and if the story sounded
+                  close enough, the truck got in. The job was to replace that
+                  with something the yard could actually verify.
+                </p>
+                <p>
+                  That mattered because this was not a low-consequence
+                  environment. The yard handled vehicles. Theft, extortion, and
+                  break-ins were already a reality. After a hostage incident and
+                  a run of stolen vehicles, the old process stopped being merely
+                  inconvenient and became unacceptable. Once a vehicle was off
+                  the lot, it was effectively gone. There was no clean recovery
+                  path hiding behind the gate.
+                </p>
+                <p>
+                  The software problem was not &#34;how do we digitize
+                  check-in.&#34; The software problem was how to carry identity
+                  all the way from an upstream operations report to a truck at a
+                  gate, and do it well enough that the guards no longer needed
+                  to be standing there making judgment calls.
+                </p>
+              </div>
+            </article>
+
+            <article class="window case-study-section-window" id="problem">
+              <div class="title-bar">
+                <button aria-label="Close" class="close"></button>
+                <h2 class="title">Problem</h2>
+                <button aria-label="Resize" class="resize"></button>
+              </div>
+              <div class="window-pane">
+                <p>
+                  The arrival data started upstream in another system that could
+                  not be automated directly. Operations would export the upcoming
+                  arrivals and feed them into our system to be parsed. From
+                  there, we aggregated the rows into a single record per load,
+                  keyed by LoadParentID, and stored those records in MongoDB as
+                  the system of record. The original PRD describes that first
+                  step clearly: ingest the report, validate it, consolidate rows
+                  into hierarchical records, and persist them for downstream
+                  processing.
+                </p>
+                <p>
+                  That was only the first leg of the trip. Once the records
+                  existed, a separate service had to pick them up, assign them
+                  to the right terminal or destination, and push them into a
+                  guest workflow. The docs for that service describe a two-stage
+                  pipeline built around MongoDB and BullMQ: first
+                  pre-registration, then guest approval, with atomic handoff
+                  between the stages so the same load did not get queued twice.
+                </p>
+                <p>
+                  After that, reality took over. The truck arrived. The driver
+                  entered their information at a kiosk. The LPR camera detected
+                  the plate. The system then had to poll for guest visits, match
+                  the physical arrival to the right visit state, unlock the gate
+                  if everything lined up, and sign the guest out on the way back
+                  out. The LPR flow in the service docs is explicit about that
+                  part: webhook event, pending queue, repeated polling of guest
+                  visits, match, access credential creation, door unlock, and
+                  visit-status logging.
+                </p>
+                <p>
+                  That whole chain had to hold together. If identity broke
+                  anywhere in the middle, the gate either opened for the wrong
+                  truck or stayed closed for the right one.
+                </p>
+              </div>
+            </article>
+
+            <article class="window case-study-section-window" id="approach">
+              <div class="title-bar">
+                <button aria-label="Close" class="close"></button>
+                <h2 class="title">Approach</h2>
+                <button aria-label="Resize" class="resize"></button>
+              </div>
+              <div class="window-pane">
+                <p>
+                  None of the interesting parts of this were clean API work.
+                </p>
+                <p>
+                  The hardest part was that the workflow we needed did not
+                  really exist as a single supported product surface. Some
+                  pieces had APIs. Some did not. Some steps could be queried.
+                  Others had to be driven through the same browser flows a human
+                  operator would use. The security vendor&#39;s answer was
+                  basically: if you want this end to end, you will have to
+                  automate the browser yourself.
+                </p>
+                <p>
+                  That sounds ugly because it is ugly. But it was also the only
+                  honest answer.
+                </p>
+                <p>
+                  So part of the system ended up looking less like a normal
+                  integration and more like production-grade browser
+                  infrastructure. The worker service had to automate guest
+                  pre-registration through public forms, handle approval through
+                  an authenticated portal, and later drive sign-out through the
+                  browser as well. The worker docs spell that architecture out:
+                  three workflows, Redis-backed queues, a persistent shared
+                  browser session for approval and sign-out, and manual recovery
+                  through VNC when the session expired.
+                </p>
+                <p>
+                  The trick was not just &#34;we used browser automation.&#34;
+                  The trick was making browser automation behave like something
+                  the rest of the system could rely on.
+                </p>
+              </div>
+            </article>
+
+            <article class="window case-study-section-window" id="system">
+              <div class="title-bar">
+                <button aria-label="Close" class="close"></button>
+                <h2 class="title">System</h2>
+                <button aria-label="Resize" class="resize"></button>
+              </div>
+              <div class="window-pane">
+                <p>
+                  The pre-registration side was relatively straightforward in
+                  concept, even if not in implementation. A fresh browser
+                  instance could be spun up per job, navigate through the
+                  check-in flow, submit the arrival details, and return the
+                  visit identifiers we needed for the next stage. The approval
+                  and sign-out flows were harder. Those lived behind an
+                  authenticated portal, so the real problem was session
+                  continuity.
+                </p>
+                <p>
+                  Instead of pretending that browser auth was stable, we
+                  designed around the opposite assumption. The session was
+                  treated as a dependency that could expire at any time. The
+                  worker kept a persistent browser running, shared it between
+                  approval and sign-out flows, validated the session before
+                  processing jobs, and paused the queue when auth was no longer
+                  valid. Once an operator logged back in through the browser,
+                  the queues resumed. That was not the prettiest architecture on
+                  paper, but it is what made the system usable in production.
+                  The docs describe that behavior directly: persistent shared
+                  browser, session validation via cookies, queue pausing on
+                  invalid auth, and manual login through noVNC before automatic
+                  resume.
+                </p>
+                <p>
+                  The rest of the system had to be just as defensive. The
+                  microservice handling the arrival records used MongoDB change
+                  streams to pick up new documents without relying on crude
+                  polling, then used BullMQ queues to separate pre-registration
+                  from approval. The handoff between those stages was done
+                  atomically with findOneAndUpdate, which mattered because
+                  duplicate approval jobs would have been a real operational
+                  problem, not just an annoying bug. The service also recovered
+                  stuck documents and stuck approval jobs on restart, which tells
+                  you a lot about how we approached it: assume failure, make
+                  recovery routine, and keep state visible.
+                </p>
+                <p>
+                  Then there was the gate itself. A plate detection was still
+                  only a candidate event. It had to be matched against the
+                  expected guest state, and that match was not instantaneous.
+                  The polling service checked guest visits every few seconds for
+                  up to a bounded window after the LPR event arrived, trying to
+                  reconcile the physical truck with the guest record that should
+                  already have been created upstream. That logic is all over the
+                  polling docs: normalized plate comparison, bounded polling
+                  interval, pending queue, combined LPR and guest data, and
+                  persistent visit-status logging for later review.
+                </p>
+                <p>
+                  That was the real work. Not &#34;open gate on plate
+                  read.&#34; Anyone can sketch that on a whiteboard. The real
+                  work was preserving continuity across four weakly connected
+                  stages: upstream ops data, browser-driven guest creation,
+                  guest approval state, and a live arrival at a physical gate.
+                </p>
+                <p>
+                  This system only made sense if &#34;no match&#34; meant
+                  &#34;no entry.&#34;
+                </p>
+                <p>
+                  That was the whole business case. If an arrival could not be
+                  tied back to an expected record, the gate stayed closed. There
+                  was still a remote path for the security team to verify
+                  through the kiosk and speak to the driver, but the default
+                  behavior was not &#34;probably fine.&#34; The default behavior
+                  was &#34;prove it.&#34;
+                </p>
+                <p>
+                  That mattered just as much as the automation. A lot of systems
+                  like this fail because they automate the happy path and
+                  quietly leave the original social workaround in place. Then
+                  everyone still talks their way through the edge cases and the
+                  risk never really goes away. We did not want that. We wanted
+                  the system to make the hard call when the data did not line
+                  up.
+                </p>
+              </div>
+            </article>
+
+            <article class="window case-study-section-window" id="outcome">
+              <div class="title-bar">
+                <button aria-label="Close" class="close"></button>
+                <h2 class="title">Outcome</h2>
+                <button aria-label="Resize" class="resize"></button>
+              </div>
+              <div class="window-pane">
+                <p>
+                  The operational result was simple: guards were no longer
+                  standing at the gates, because they were no longer the control
+                  point and no longer the liability.
+                </p>
+                <p>
+                  The bigger result was that the yard finally had a defensible
+                  record of who was supposed to arrive, who actually showed up,
+                  and what happened at the gate. At the end of the loop, an
+                  admin could search a name and pull up the driver, trucking
+                  company, arrival time, kiosk sign-in details, departure time,
+                  and supporting photo or video evidence. That is a very
+                  different thing from a guard remembering a conversation and a
+                  half-complete record in a notebook or a disconnected system.
+                </p>
+                <p>
+                  What I like about this project is that it did not just
+                  automate a workflow. It changed what counted as proof. Before,
+                  access depended on memory, pressure, and whether someone at
+                  the gate thought the story sounded plausible. After, access
+                  depended on whether the system could tie an expected arrival
+                  to a real truck and carry that identity all the way through
+                  the yard.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-note"></footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case Study Layout A</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@sakun/system.css@0.1.11/dist/system.css"
+    />
+    <style>
+      :root {
+        --page-max-width: 56rem;
+        --page-padding: clamp(1rem, 3vw, 2rem);
+        --window-gap: 1.25rem;
+        --surface: #f4f1fb;
+        --ink: #111;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Chicago, Geneva, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top, rgba(210, 223, 249, 0.9), transparent 35%),
+          linear-gradient(180deg, #d8e5fb 0%, #f2edf8 58%, #f8f1eb 100%);
+      }
+
+      main {
+        width: min(100%, var(--page-max-width));
+        margin: 0 auto;
+        padding: 2rem var(--page-padding) 3rem;
+      }
+
+      .page-stack {
+        display: grid;
+        gap: var(--window-gap);
+      }
+
+      .window {
+        width: 100%;
+      }
+
+      .window-body,
+      .window-pane {
+        padding: 1.2rem 1.35rem 1.3rem;
+      }
+
+      .details-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        padding: 0.45rem 0.8rem;
+        border-bottom: 1px solid #000;
+      }
+
+      .details-bar span {
+        white-space: nowrap;
+      }
+
+      p,
+      li {
+        line-height: 1.55;
+      }
+
+      .window-body > :first-child {
+        margin-top: 0;
+      }
+
+      .window-body > :last-child {
+        margin-bottom: 0;
+      }
+
+      .diagram-placeholder {
+        display: grid;
+        gap: 0.9rem;
+        padding: 1rem;
+        border: 1px solid #000;
+        background: #fffdf8;
+      }
+
+      .diagram-label {
+        font-weight: bold;
+      }
+
+      .diagram-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .diagram-node {
+        min-height: 5rem;
+        padding: 0.75rem;
+        border: 1px solid #000;
+        background: #f7f7ff;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      li + li {
+        margin-top: 0.45rem;
+      }
+
+      @media (max-width: 640px) {
+        .diagram-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="page-stack">
+        <article class="window">
+          <div class="title-bar">
+            <button aria-label="Close" class="close"></button>
+            <h1 class="title">0 &rarr; 1 Product Build</h1>
+            <button aria-label="Resize" class="resize"></button>
+          </div>
+          <div class="details-bar">
+            <span>Gaming</span>
+            <span>2022&ndash;2023</span>
+            <span>Regulated</span>
+          </div>
+          <div class="separator"></div>
+          <div class="window-body window-pane">
+            <p>
+              This project was the first production version of a player account
+              and wallet platform for a regulated gaming product. The goal was
+              to move from concept to a system that could pass compliance review
+              and support a real launch.
+            </p>
+            <p>
+              The work sat at the intersection of product, backend systems, and
+              operational controls. It was not just about shipping screens. It
+              meant defining the core model, building the backend, and giving
+              operations a way to see what the system was doing when something
+              went wrong.
+            </p>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="title-bar">
+            <button aria-label="Close" class="close"></button>
+            <h2 class="title">Problem</h2>
+            <button aria-label="Resize" class="resize"></button>
+          </div>
+          <div class="separator"></div>
+          <div class="window-body window-pane">
+            <p>
+              We were starting with very little existing infrastructure. The
+              product needed account creation, wallet balances, identity checks,
+              promotions, and admin tooling, but the real constraint was that
+              every action had compliance implications.
+            </p>
+            <p>
+              A simple CRUD application would not hold up. Transaction history
+              had to be reconstructable. Manual review decisions had to be
+              visible. Support and compliance teams needed enough context to act
+              without asking engineering to inspect raw records.
+            </p>
+            <p>
+              The product scope was also moving while the system was being
+              designed. We had to make early platform choices without pretending
+              every rule was already known.
+            </p>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="title-bar">
+            <button aria-label="Close" class="close"></button>
+            <h2 class="title">Approach</h2>
+            <button aria-label="Resize" class="resize"></button>
+          </div>
+          <div class="separator"></div>
+          <div class="window-body window-pane">
+            <p>
+              The first step was to define the system around a small set of
+              durable concepts: player, wallet, ledger entry, verification
+              event, and operator action. That let us separate permanent state
+              from process state and reduce the number of places where business
+              rules could drift.
+            </p>
+            <p>
+              We built the platform as a service-oriented backend with a ledger
+              at the center, an explicit event trail, and internal tools for
+              support and compliance. That structure gave us a way to launch
+              quickly without hiding important decisions in ad hoc scripts.
+            </p>
+            <p>
+              Delivery was staged in narrow slices. Instead of trying to finish
+              the whole platform at once, we shipped the minimum set of flows
+              required for onboarding, deposits, gameplay funding, and review.
+            </p>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="title-bar">
+            <button aria-label="Close" class="close"></button>
+            <h2 class="title">System</h2>
+            <button aria-label="Resize" class="resize"></button>
+          </div>
+          <div class="separator"></div>
+          <div class="window-body window-pane">
+            <div class="diagram-placeholder" role="img" aria-label="Architecture Diagram">
+              <div class="diagram-label">Architecture Diagram</div>
+              <div class="diagram-grid">
+                <div class="diagram-node">
+                  <strong>Client Flows</strong><br />
+                  Signup, funding, session start
+                </div>
+                <div class="diagram-node">
+                  <strong>Core Services</strong><br />
+                  Account, wallet, verification, promotions
+                </div>
+                <div class="diagram-node">
+                  <strong>Operations</strong><br />
+                  Admin panel, review queue, audit search
+                </div>
+              </div>
+              <p>
+                The core shape was a transaction ledger with supporting
+                services around it. Admin tools and reporting consumed the same
+                underlying events rather than a separate shadow model.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="title-bar">
+            <button aria-label="Close" class="close"></button>
+            <h2 class="title">Outcome</h2>
+            <button aria-label="Resize" class="resize"></button>
+          </div>
+          <div class="separator"></div>
+          <div class="window-body window-pane">
+            <ul>
+              <li>Shipped the first production release in a staged rollout.</li>
+              <li>Reduced manual reconciliation by moving wallet state to a ledger model.</li>
+              <li>Gave compliance and support teams direct access to review history and audit context.</li>
+              <li>Created a platform foundation that later product work could build on without rewriting core flows.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
