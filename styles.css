@@ -518,6 +518,44 @@ main,
   white-space: nowrap;
 }
 
+.press-recognition-list {
+  gap: 1.1rem;
+}
+
+.press-entry {
+  align-items: start;
+  gap: 1rem;
+}
+
+.press-entry-copy > :first-child {
+  margin-top: 0;
+}
+
+.press-entry-copy > :last-child {
+  margin-bottom: 0;
+}
+
+.press-figure {
+  margin: 0;
+}
+
+.press-image {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: rgba(255, 250, 247, 0.96);
+  object-fit: cover;
+  aspect-ratio: 16 / 10;
+}
+
+.press-entry-copy .meta-label {
+  margin-bottom: 0.35rem;
+}
+
+.press-entry-copy p + p {
+  margin-top: 0.35rem;
+}
+
 .project-card .details-bar,
 .metric-window .details-bar {
   flex-wrap: wrap;
