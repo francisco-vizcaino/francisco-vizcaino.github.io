@@ -492,6 +492,19 @@ main,
   gap: 1rem;
 }
 
+.case-file-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.case-file-main {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
 .case-file-section > :first-child {
   margin-top: 0;
 }
@@ -523,10 +536,100 @@ main,
 }
 
 .case-stack-tags li {
-  padding: 0.28rem 0.58rem;
-  border: 1px solid var(--ink);
-  background: rgba(255, 252, 248, 0.92);
+  padding: 0.34rem 0.72rem;
+  border: 2px solid var(--ink);
+  background: #fff7c7;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.95);
   line-height: 1.2;
+}
+
+.case-file-readout {
+  min-width: 0;
+  border: 2px solid var(--ink);
+  background: #000;
+  color: #fff;
+  box-shadow:
+    4px 4px 0 rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.case-file-readout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0.65rem;
+  border-bottom: 1px solid #6d6d6d;
+  background: #c7c7c7;
+  color: #141414;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-file-readout-title {
+  min-width: 0;
+}
+
+.case-file-readout-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  font-size: 0.86rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.case-file-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.85rem;
+  height: 0.85rem;
+  font-weight: bold;
+}
+
+.case-file-control-square {
+  border: 2px solid currentColor;
+}
+
+.case-metric-list {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.75rem 0.8rem 0.85rem;
+}
+
+.case-metric-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.case-metric-key,
+.case-metric-value {
+  white-space: nowrap;
+}
+
+.case-metric-key {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.case-metric-leader {
+  flex: 1 1 auto;
+  min-width: 0.8rem;
+  border-bottom: 1px dotted #555;
+  transform: translateY(-0.08rem);
+}
+
+.case-metric-value {
+  color: #33ff00;
+  font-weight: bold;
 }
 
 .case-study-grid > section {
@@ -927,6 +1030,15 @@ main,
   }
 
   .case-file .title {
+    white-space: normal;
+  }
+
+  .case-file-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .case-metric-key,
+  .case-metric-value {
     white-space: normal;
   }
 
