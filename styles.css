@@ -92,6 +92,8 @@ a {
   display: grid;
   gap: 0.7rem;
   align-items: center;
+  width: 100%;
+  margin: 0 auto;
   min-width: 0;
   padding: 0.38rem 0.48rem;
   background: rgba(255, 252, 248, 0.78);
@@ -247,6 +249,11 @@ main,
   height: 100%;
 }
 
+.window-card > .title-bar .title {
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+}
+
 .window,
 .standard-dialog,
 .modal-dialog,
@@ -302,6 +309,27 @@ main,
   margin-top: 1.25rem;
 }
 
+.btn,
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.34rem 0.95rem;
+  border: 1px solid var(--ink);
+  background: rgba(255, 252, 248, 0.96);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.46) inset,
+    2px 2px 0 rgba(20, 20, 20, 0.14);
+  font-size: 0.96rem;
+  line-height: 1.1;
+  text-decoration: none;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 140ms ease;
+}
+
 .btn:hover,
 .btn:focus-visible {
   background: var(--accent-blue);
@@ -311,6 +339,14 @@ main,
 .btn.btn-default:hover,
 .btn.btn-default:focus-visible {
   background: var(--accent-pink);
+}
+
+.btn:active,
+button.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.36) inset,
+    1px 1px 0 rgba(20, 20, 20, 0.12);
 }
 
 .title-with-icon {
@@ -781,7 +817,7 @@ main,
 }
 
 .contact-window {
-  max-width: 47rem;
+  max-width: 56rem;
   margin: 0 auto;
   height: auto !important;
   max-height: none !important;
@@ -858,6 +894,7 @@ main,
 }
 
 .hero-copy-window,
+.work-window,
 .hero-media-window,
 .work-preview-window {
   height: auto;
@@ -873,13 +910,21 @@ main,
   visibility: hidden;
 }
 
-.hero-copy-window .window-pane {
+.hero-copy-window .window-pane,
+.work-window .window-pane,
+.contact-window .window-pane,
+.work-preview-window .window-pane,
+.case-file-panel {
   padding: clamp(1.2rem, 2vw, 1.7rem);
+}
+
+.hero-copy-window .window-pane {
   overflow: hidden;
 }
 
 .hero-copy-window .lead,
-.hero-copy-window p {
+.hero-copy-window p,
+.work-window p {
   max-width: 40rem;
 }
 
