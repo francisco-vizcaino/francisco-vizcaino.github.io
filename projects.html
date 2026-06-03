@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Case studies, systems architecture notes, and pinned repository placeholders for Francisco Vizcaino's portfolio."
+      content="Selected work, case studies, and systems delivery highlights from Francisco Vizcaino-Martinez."
     />
-    <title>Francisco Vizcaino | Case Studies</title>
+    <title>Francisco Vizcaino | Work</title>
     <link
       rel="stylesheet"
       href="https://unpkg.com/@sakun/system.css@0.1.11/dist/system.css"
@@ -17,6 +17,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <div class="site-shell">
@@ -45,7 +46,7 @@
           <div class="social-dock" aria-label="Social links">
             <a
               class="social-link"
-              href="https://github.com/your-handle"
+              href="https://github.com/francisco-vizcaino"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -57,7 +58,7 @@
             </a>
             <a
               class="social-link"
-              href="https://linkedin.com/in/your-handle"
+              href="https://linkedin.com/in/francisco-viz"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -69,7 +70,7 @@
             </a>
             <a
               class="social-link"
-              href="mailto:francisco@your-domain.com"
+              href="mailto:francisco.a.vizcaino@gmail.com"
               aria-label="Email"
             >
               <span class="social-icon email">
@@ -86,188 +87,298 @@
           <article class="window window-card">
             <div class="title-bar">
               <button aria-label="Close" class="close"></button>
-              <h1 class="title">Case Studies</h1>
+              <h1 class="title">Work</h1>
               <button aria-label="Resize" class="resize"></button>
-            </div>
-            <div class="details-bar">
-              <span>Architecture</span>
-              <span>Delivery</span>
-              <span>GitHub</span>
             </div>
             <div class="window-pane">
               <p class="eyebrow title-with-icon">
                 <span class="section-icon icon-folder" aria-hidden="true"></span>
-                <span>Projects / Portfolio Boilerplate</span>
+                <span>Selected Work</span>
               </p>
               <h1 id="projects-heading">
-                A structured place to explain what was built, why it mattered,
-                and how the system worked.
+                The logos are missing on purpose.
               </h1>
               <p class="lead">
-                Each project card below uses a standard
-                <code>system.css</code> window pane, making it easy to swap in
-                real product screenshots, diagrams, architecture notes, and
-                pinned repositories later.
+                Most of the work below sits behind NDAs, so company names are
+                intentionally omitted. What can be shared is the industry,
+                operating context, and shape of the engineering problem. This
+                section highlights how complex systems were approached when the
+                signals were messy, the constraints were real, and the software
+                still had to hold up.
               </p>
             </div>
           </article>
         </section>
 
-        <section aria-labelledby="featured-study-heading">
-          <article class="window window-card project-card">
+        <section class="case-file-stack" aria-label="Case study stack">
+          <article class="window window-card case-file" data-case-file>
             <div class="title-bar">
               <button aria-label="Close" class="close"></button>
-              <h1 class="title">Featured Study</h1>
+              <h1 class="title">Dispute Resolution Workflow Platform</h1>
               <button aria-label="Resize" class="resize"></button>
             </div>
-            <div class="details-bar">
-              <span>Founder-Led Build</span>
-              <span>B2B SaaS</span>
-              <span>Systems Overhaul</span>
-            </div>
-            <div class="window-pane">
-              <h2 id="featured-study-heading" class="title-with-icon">
-                <span class="section-icon icon-starburst" aria-hidden="true"></span>
-                <span>
-                  Platform rewrite for a fast-growing product with operational
-                  complexity.
-                </span>
-              </h2>
-              <p>
-                Use the featured slot for the strongest example in the portfolio:
-                a company-defining launch, a hard migration, or the most complete
-                example of your thinking across product, engineering, and
-                execution.
-              </p>
-              <div class="split">
-                <section>
-                  <h3>What this case study should cover</h3>
-                  <ul class="project-list">
-                    <li>The business context and why the work mattered.</li>
-                    <li>Your role in product, engineering, and decision-making.</li>
-                    <li>The constraints: team size, timeline, and technical debt.</li>
-                    <li>Clear before-and-after outcomes with real metrics.</li>
-                  </ul>
-                </section>
-                <section>
-                  <h3>System architecture notes</h3>
-                  <ul class="project-list">
-                    <li>Frontend app, APIs, background jobs, and data boundaries.</li>
-                    <li>Deployment model, observability, and operational tooling.</li>
-                    <li>Build-versus-buy decisions and migration sequencing.</li>
-                    <li>How the architecture supported speed without becoming fragile.</li>
-                  </ul>
-                </section>
+            <div class="details-bar case-file-summary">
+              <div class="case-file-meta">
+                <p class="meta-label title-with-icon">
+                  <span class="section-icon icon-folder" aria-hidden="true"></span>
+                  <span>Shipping &amp; Logistics</span>
+                </p>
               </div>
-              <div class="window-actions">
-                <a class="btn btn-default" href="https://github.com/your-handle"
-                  >Pinned Repo Placeholder</a
-                >
-                <a class="btn" href="contact.html">Discuss This Work</a>
+              <button
+                class="btn btn-default case-file-toggle"
+                type="button"
+                data-case-toggle
+                aria-expanded="false"
+                aria-controls="case-dispute-platform"
+              >
+                Read More
+              </button>
+            </div>
+            <div
+              class="window-pane case-file-panel"
+              id="case-dispute-platform"
+              data-case-panel
+              hidden
+            >
+              <section class="case-file-section">
+                <h2>High-Level Overview</h2>
+                <p>
+                  Designed a cross-organization dispute resolution platform for
+                  a large logistics environment, replacing fragmented email,
+                  mail, and fax workflows with a structured case management
+                  system. The platform centralized data collection, approval
+                  routing, exception handling, and workflow-specific reporting
+                  so teams could move disputes through defined states instead of
+                  relying on manual coordination.
+                </p>
+              </section>
+              <section class="case-file-section">
+                <h3>The Stack</h3>
+                <ul class="case-stack-tags" role="list">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>PostgreSQL</li>
+                  <li>Hibernate</li>
+                  <li>REST APIs</li>
+                  <li>BPM Workflows</li>
+                </ul>
+              </section>
+              <section class="case-file-section">
+                <h3>The Results</h3>
+                <ul class="project-list">
+                  <li>Reduced approval times by 60 percent.</li>
+                  <li>Cut postage costs by 90 percent.</li>
+                  <li>Modeled BPM-style approval workflows with defined states, routing logic, reporting paths, and cross-team handoffs.</li>
+                  <li>Replaced fragmented manual intake with structured case records, approval queues, and workflow-specific reporting.</li>
+                  <li>Improved operational visibility by giving teams a clearer view of case status, required actions, and process bottlenecks.</li>
+                </ul>
+              </section>
+            </div>
+          </article>
+
+          <article class="window window-card case-file" data-case-file>
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Gate Access &amp; Arrival Verification</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar case-file-summary">
+              <div class="case-file-meta">
+                <p class="meta-label title-with-icon">
+                  <span class="section-icon icon-folder" aria-hidden="true"></span>
+                  <span>Freight Transportation</span>
+                </p>
               </div>
+              <button
+                class="btn btn-default case-file-toggle"
+                type="button"
+                data-case-toggle
+                aria-expanded="false"
+                aria-controls="case-gate-access"
+              >
+                Read More
+              </button>
             </div>
-          </article>
-        </section>
-
-        <section class="project-grid" aria-label="Case study grid">
-          <article class="window window-card project-card">
-            <div class="title-bar">
-              <button aria-label="Close" class="close"></button>
-              <h1 class="title">Project 01</h1>
-              <button aria-label="Resize" class="resize"></button>
-            </div>
-            <div class="details-bar">
-              <span>Internal Tooling</span>
-              <span>Ops Automation</span>
-            </div>
-            <div class="window-pane">
-              <h2>Operator dashboard for complex workflows</h2>
-              <p>
-                Placeholder for a project where product operations needed speed,
-                visibility, and guardrails instead of spreadsheet-driven process.
-              </p>
-              <section>
-                <h3>Architecture</h3>
-                <ul class="project-list">
-                  <li>Web UI for internal operators and support workflows.</li>
-                  <li>API layer coordinating queue state and approval rules.</li>
-                  <li>Audit logging for traceability and incident review.</li>
+            <div
+              class="window-pane case-file-panel"
+              id="case-gate-access"
+              data-case-panel
+              hidden
+            >
+              <section class="case-file-section">
+                <h2>High-Level Overview</h2>
+                <p>
+                  Architected a multi-tenant truck arrival and physical
+                  operations platform that replaced manual gate control with a
+                  searchable system of record for identity verification, access
+                  events, and evidentiary audit trails. The system connected
+                  upstream arrival data, LPR/OCR signals, browser automation,
+                  queue-based processing, and external physical security
+                  integrations to support more reliable handoffs between
+                  software and on-site teams.
+                </p>
+              </section>
+              <section class="case-file-section">
+                <h3>The Stack</h3>
+                <ul class="case-stack-tags" role="list">
+                  <li>Node.js</li>
+                  <li>MongoDB</li>
+                  <li>BullMQ</li>
+                  <li>Redis</li>
+                  <li>Browser Automation</li>
+                  <li>LPR</li>
+                  <li>OCR</li>
+                  <li>LlamaIndex Retrieval</li>
                 </ul>
               </section>
-              <section>
-                <h3>Pinned repo</h3>
-                <p><a href="https://github.com/your-handle">your-handle/ops-dashboard</a></p>
-              </section>
-            </div>
-          </article>
-
-          <article class="window window-card project-card">
-            <div class="title-bar">
-              <button aria-label="Close" class="close"></button>
-              <h1 class="title">Project 02</h1>
-              <button aria-label="Resize" class="resize"></button>
-            </div>
-            <div class="details-bar">
-              <span>Data Layer</span>
-              <span>Product Analytics</span>
-            </div>
-            <div class="window-pane">
-              <h2>Decision-support pipeline for product and growth</h2>
-              <p>
-                Placeholder for a case study where analytics became a strategic
-                product asset rather than a reporting afterthought.
-              </p>
-              <section>
-                <h3>Architecture</h3>
+              <section class="case-file-section">
+                <h3>The Results</h3>
                 <ul class="project-list">
-                  <li>ETL jobs ingesting application and third-party signals.</li>
-                  <li>Modeled datasets supporting product and revenue reporting.</li>
-                  <li>Dashboards aligned to executive and operator decisions.</li>
+                  <li>Reduced incident rates by 86 percent.</li>
+                  <li>Created a searchable audit trail for arrivals, departures, identity checks, and access events.</li>
+                  <li>Replaced memory, verbal confirmation, and scattered records as the primary control layer for gate decisions.</li>
+                  <li>Designed event-driven workflows and queue-based processing to support exception handling, system reporting, and operational traceability.</li>
+                  <li>Integrated external physical security and monitoring platforms while preserving a centralized record of operational events.</li>
                 </ul>
-              </section>
-              <section>
-                <h3>Pinned repo</h3>
-                <p><a href="https://github.com/your-handle">your-handle/growth-workbench</a></p>
               </section>
             </div>
           </article>
 
-          <article class="window window-card project-card">
+          <article class="window window-card case-file" data-case-file>
             <div class="title-bar">
               <button aria-label="Close" class="close"></button>
-              <h1 class="title">Project 03</h1>
+              <h1 class="title">ADA Accessibility Portal</h1>
               <button aria-label="Resize" class="resize"></button>
             </div>
-            <div class="details-bar">
-              <span>Customer Experience</span>
-              <span>Self-Serve Systems</span>
+            <div class="details-bar case-file-summary">
+              <div class="case-file-meta">
+                <p class="meta-label title-with-icon">
+                  <span class="section-icon icon-folder" aria-hidden="true"></span>
+                  <span>Nonprofit / Arts Accessibility</span>
+                </p>
+              </div>
+              <button
+                class="btn btn-default case-file-toggle"
+                type="button"
+                data-case-toggle
+                aria-expanded="false"
+                aria-controls="case-ada-portal"
+              >
+                Read More
+              </button>
             </div>
-            <div class="window-pane">
-              <h2>Self-serve product flow with stronger operational controls</h2>
-              <p>
-                Placeholder for a project where the goal was to reduce manual
-                handling while keeping the user experience clear and trustworthy.
-              </p>
-              <section>
-                <h3>Architecture</h3>
-                <ul class="project-list">
-                  <li>Frontend journey designed around fast time-to-value.</li>
-                  <li>Validation and rules engine to prevent bad states.</li>
-                  <li>Fallback support paths for edge cases and compliance needs.</li>
+            <div
+              class="window-pane case-file-panel"
+              id="case-ada-portal"
+              data-case-panel
+              hidden
+            >
+              <section class="case-file-section">
+                <h2>High-Level Overview</h2>
+                <p>
+                  Served as lead architect for the ADA compliance portal used
+                  by the New Jersey Theatre Alliance, supporting a statewide
+                  network of professional theatres working to make the arts
+                  more accessible, equitable, and usable for diverse audiences.
+                  The platform gave member theatres a clearer way to manage
+                  accessibility requirements, document progress, and coordinate
+                  operational follow-through across a distributed network.
+                </p>
+              </section>
+              <section class="case-file-section">
+                <h3>The Stack</h3>
+                <ul class="case-stack-tags" role="list">
+                  <li>Node.js</li>
+                  <li>React</li>
+                  <li>MongoDB</li>
+                  <li>AWS</li>
+                  <li>LGTM</li>
                 </ul>
               </section>
-              <section>
-                <h3>Pinned repo</h3>
-                <p><a href="https://github.com/your-handle">your-handle/customer-flow</a></p>
+              <section class="case-file-section">
+                <h3>The Results</h3>
+                <ul class="project-list">
+                  <li>Supported a statewide network of professional theatres working through accessibility compliance.</li>
+                  <li>Created a clearer system for managing accessibility requirements, documentation, and follow-through.</li>
+                  <li>Delivered a maintainable platform that replaced fragmented manual tracking.</li>
+                  <li>Helped standardize how accessibility progress was captured, reviewed, and supported across member organizations.</li>
+                  <li>Built technology around a mission of access, making it easier for teams to navigate real operational requirements with less friction.</li>
+                </ul>
+              </section>
+            </div>
+          </article>
+
+          <article class="window window-card case-file" data-case-file>
+            <div class="title-bar">
+              <button aria-label="Close" class="close"></button>
+              <h1 class="title">Platform Modernization in Regulated Gaming</h1>
+              <button aria-label="Resize" class="resize"></button>
+            </div>
+            <div class="details-bar case-file-summary">
+              <div class="case-file-meta">
+                <p class="meta-label title-with-icon">
+                  <span class="section-icon icon-folder" aria-hidden="true"></span>
+                  <span>Gaming</span>
+                </p>
+              </div>
+              <button
+                class="btn btn-default case-file-toggle"
+                type="button"
+                data-case-toggle
+                aria-expanded="false"
+                aria-controls="case-gaming-platform"
+              >
+                Read More
+              </button>
+            </div>
+            <div
+              class="window-pane case-file-panel"
+              id="case-gaming-platform"
+              data-case-panel
+              hidden
+            >
+              <section class="case-file-section">
+                <h2>High-Level Overview</h2>
+                <p>
+                  Directed modernization work for consumer-facing gaming
+                  systems operating in a regulated environment where uptime,
+                  auditability, and operational discipline all mattered at
+                  once. The work involved stabilizing legacy Python/MySQL
+                  systems, improving internal admin workflows, strengthening
+                  reporting, and modernizing delivery practices without
+                  creating avoidable production risk.
+                </p>
+              </section>
+              <section class="case-file-section">
+                <h3>The Stack</h3>
+                <ul class="case-stack-tags" role="list">
+                  <li>Python</li>
+                  <li>MySQL</li>
+                  <li>Flask</li>
+                  <li>jQuery</li>
+                  <li>Apache</li>
+                  <li>Linux</li>
+                  <li>Cron Jobs</li>
+                  <li>SFTP Integrations</li>
+                  <li>CSV Imports</li>
+                  <li>Audit Logs</li>
+                  <li>Reporting Jobs</li>
+                </ul>
+              </section>
+              <section class="case-file-section">
+                <h3>The Results</h3>
+                <ul class="project-list">
+                  <li>Maintained 100 percent uptime across the modernization effort.</li>
+                  <li>Kept a clean NJ Division of Gaming Enforcement audit record since 2023.</li>
+                  <li>Improved reporting discipline and delivery consistency without destabilizing production systems.</li>
+                  <li>Modernized legacy admin workflows while preserving operational continuity for consumer-facing gaming systems.</li>
+                  <li>Strengthened audit readiness by improving how system events, operational actions, and reporting workflows were tracked.</li>
+                </ul>
               </section>
             </div>
           </article>
         </section>
       </main>
-
-      <footer class="footer-note">
-        <p>Use this page for your strongest proofs of judgment, architecture, and execution.</p>
-      </footer>
     </div>
   </body>
 </html>
