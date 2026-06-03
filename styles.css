@@ -443,6 +443,18 @@ main,
   overflow: visible !important;
 }
 
+.work-screen .window {
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden !important;
+}
+
+.work-screen .window-pane {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
 .case-file-summary {
   display: flex;
   flex-wrap: wrap;
